@@ -1,0 +1,1482 @@
+```html
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>My Portfolio | Coming Soon</title>
+
+  <!-- Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- EmailJS  -->
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #050816;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --purple: #8b5cf6;
+      --blue: #06b6d4;
+      --pink: #ec4899;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Assistant", sans-serif;
+      position: relative;
+    }
+
+    /* =========================================
+       BACKGROUND
+    ========================================= */
+
+    .background {
+      position: fixed;
+      inset: 0;
+      z-index: -5;
+      overflow: hidden;
+
+      background:
+        radial-gradient(
+          circle at 50% 40%,
+          rgba(99, 102, 241, 0.12),
+          transparent 35%
+        ),
+        #050816;
+
+      transition: transform 0.4s ease-out;
+    }
+
+    .grid {
+      position: absolute;
+      inset: -50%;
+      width: 200%;
+      height: 200%;
+
+      background-image:
+        linear-gradient(
+          rgba(139, 92, 246, 0.07) 1px,
+          transparent 1px
+        ),
+        linear-gradient(
+          90deg,
+          rgba(139, 92, 246, 0.07) 1px,
+          transparent 1px
+        );
+
+      background-size: 55px 55px;
+
+      transform:
+        perspective(500px)
+        rotateX(60deg);
+
+      transform-origin: center;
+
+      animation:
+        gridMove 18s linear infinite;
+    }
+
+    @keyframes gridMove {
+
+      from {
+        transform:
+          perspective(500px)
+          rotateX(60deg)
+          translateY(0);
+      }
+
+      to {
+        transform:
+          perspective(500px)
+          rotateX(60deg)
+          translateY(55px);
+      }
+
+    }
+
+    /* Glowing blobs */
+
+    .glow {
+      position: absolute;
+
+      border-radius: 50%;
+
+      filter: blur(90px);
+
+      opacity: 0.35;
+
+      animation:
+        float 8s ease-in-out infinite;
+    }
+
+    .glow.one {
+      width: 350px;
+      height: 350px;
+
+      background: var(--purple);
+
+      top: -120px;
+      right: -100px;
+    }
+
+    .glow.two {
+      width: 300px;
+      height: 300px;
+
+      background: var(--blue);
+
+      bottom: -100px;
+      left: -80px;
+
+      animation-delay: -3s;
+    }
+
+    .glow.three {
+      width: 200px;
+      height: 200px;
+
+      background: var(--pink);
+
+      top: 40%;
+      left: 35%;
+
+      opacity: 0.12;
+
+      animation-delay: -5s;
+    }
+
+    @keyframes float {
+
+      0%, 100% {
+        transform: translate(0, 0);
+      }
+
+      50% {
+        transform: translate(30px, -30px);
+      }
+
+    }
+
+    /* =========================================
+       NAVBAR
+    ========================================= */
+
+    nav {
+      position: absolute;
+
+      top: 0;
+      left: 0;
+      right: 0;
+
+      height: 90px;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      padding: 0 7%;
+
+      border-bottom:
+        1px solid rgba(255,255,255,0.06);
+
+      backdrop-filter: blur(12px);
+    }
+
+    .logo {
+      font-family: "Space Grotesk", sans-serif;
+
+      font-size: 22px;
+
+      font-weight: 700;
+
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--purple);
+    }
+
+    .status {
+      display: flex;
+
+      align-items: center;
+
+      gap: 10px;
+
+      color: var(--muted);
+
+      font-size: 14px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+
+      border-radius: 50%;
+
+      background: #22c55e;
+
+      box-shadow:
+        0 0 8px #22c55e,
+        0 0 18px #22c55e;
+
+      animation:
+        blink 1.5s infinite;
+    }
+
+    @keyframes blink {
+
+      50% {
+        opacity: 0.35;
+      }
+
+    }
+
+    /* =========================================
+       MAIN
+    ========================================= */
+
+    main {
+      min-height: 100vh;
+
+      display: flex;
+
+      justify-content: center;
+
+      align-items: center;
+
+      padding: 100px 20px 40px;
+    }
+
+    .content {
+      width: min(850px, 100%);
+
+      text-align: center;
+
+      animation:
+        reveal 1s ease forwards;
+    }
+
+    @keyframes reveal {
+
+      from {
+        opacity: 0;
+        transform: translateY(35px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+    }
+
+    /* =========================================
+       BADGE
+    ========================================= */
+
+    .code-badge {
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 10px;
+
+      padding: 9px 18px;
+
+      border:
+        1px solid rgba(139, 92, 246, 0.35);
+
+      border-radius: 100px;
+
+      background:
+        rgba(139, 92, 246, 0.08);
+
+      color: #c4b5fd;
+
+      font-family:
+        "Space Grotesk", sans-serif;
+
+      font-size: 13px;
+
+      margin-bottom: 30px;
+
+      box-shadow:
+        0 0 30px
+        rgba(139, 92, 246, 0.08);
+
+      animation:
+        badgeGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes badgeGlow {
+
+      50% {
+        box-shadow:
+          0 0 35px
+          rgba(139, 92, 246, 0.2);
+      }
+
+    }
+
+    .code-symbol {
+      color: var(--blue);
+    }
+
+    /* =========================================
+       TITLE
+    ========================================= */
+
+    h1 {
+      font-family:
+        "Space Grotesk", sans-serif;
+
+      font-size:
+        clamp(48px, 8vw, 92px);
+
+      line-height: 0.95;
+
+      letter-spacing: -5px;
+
+      margin-bottom: 30px;
+    }
+
+    h1 .gradient {
+      display: block;
+
+      background:
+        linear-gradient(
+          100deg,
+          #ffffff,
+          #c4b5fd 35%,
+          #818cf8 65%,
+          #22d3ee
+        );
+
+      -webkit-background-clip: text;
+
+      background-clip: text;
+
+      color: transparent;
+
+      background-size: 200% auto;
+
+      animation:
+        gradientMove 5s linear infinite;
+    }
+
+    @keyframes gradientMove {
+
+      to {
+        background-position:
+          200% center;
+      }
+
+    }
+
+    h1 .outline {
+      color: transparent;
+
+      -webkit-text-stroke:
+        1px rgba(255,255,255,0.3);
+
+      font-weight: 400;
+    }
+
+    /* =========================================
+       DESCRIPTION
+    ========================================= */
+
+    .description {
+      max-width: 580px;
+
+      margin: auto;
+
+      color: var(--muted);
+
+      font-size: 19px;
+
+      line-height: 1.8;
+
+      margin-bottom: 38px;
+    }
+
+    .description strong {
+      color: #e2e8f0;
+
+      font-weight: 600;
+    }
+
+    /* =========================================
+       MAIN BUTTON
+    ========================================= */
+
+    .btn-primary {
+      position: relative;
+
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 12px;
+
+      padding: 15px 28px;
+
+      border: none;
+
+      border-radius: 12px;
+
+      color: white;
+
+      background:
+        linear-gradient(
+          110deg,
+          #7c3aed,
+          #6366f1,
+          #06b6d4
+        );
+
+      background-size: 200% auto;
+
+      font-family:
+        "Assistant", sans-serif;
+
+      font-size: 17px;
+
+      font-weight: 600;
+
+      cursor: pointer;
+
+      box-shadow:
+        0 10px 35px
+        rgba(99, 102, 241, 0.25);
+
+      transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+
+      animation:
+        buttonGradient 4s linear infinite;
+    }
+
+    @keyframes buttonGradient {
+
+      to {
+        background-position:
+          200% center;
+      }
+
+    }
+
+    .btn-primary:hover {
+      transform:
+        translateY(-4px);
+
+      box-shadow:
+        0 15px 45px
+        rgba(99, 102, 241, 0.45);
+    }
+
+    .arrow {
+      font-size: 20px;
+
+      transition:
+        transform 0.3s ease;
+    }
+
+    .btn-primary:hover .arrow {
+      transform:
+        translateX(-5px);
+    }
+
+    /* =========================================
+       TECH STACK
+    ========================================= */
+
+    .tech-stack {
+      margin-top: 60px;
+
+      display: flex;
+
+      justify-content: center;
+
+      align-items: center;
+
+      gap: 12px;
+
+      flex-wrap: wrap;
+
+      color: #64748b;
+
+      font-family:
+        "Space Grotesk", sans-serif;
+
+      font-size: 12px;
+    }
+
+    .tech {
+      padding: 7px 12px;
+
+      border-radius: 7px;
+
+      border:
+        1px solid rgba(255,255,255,0.06);
+
+      background:
+        rgba(255,255,255,0.025);
+
+      transition: 0.3s;
+    }
+
+    .tech:hover {
+      color: #c4b5fd;
+
+      border-color:
+        rgba(139,92,246,0.3);
+
+      transform:
+        translateY(-2px);
+    }
+
+    /* =========================================
+       DECORATIVE CODE
+    ========================================= */
+
+    .code {
+      position: absolute;
+
+      color:
+        rgba(139, 92, 246, 0.16);
+
+      font-family: monospace;
+
+      font-size: 13px;
+
+      pointer-events: none;
+
+      user-select: none;
+    }
+
+    .code.left {
+      left: 4%;
+      top: 35%;
+
+      transform:
+        rotate(-8deg);
+    }
+
+    .code.right {
+      right: 4%;
+      bottom: 25%;
+
+      transform:
+        rotate(8deg);
+    }
+
+    /* =========================================
+       EMAIL MODAL
+    ========================================= */
+
+    .modal {
+      position: fixed;
+
+      inset: 0;
+
+      display: flex;
+
+      justify-content: center;
+
+      align-items: center;
+
+      padding: 20px;
+
+      background:
+        rgba(2, 6, 23, 0.78);
+
+      backdrop-filter:
+        blur(12px);
+
+      opacity: 0;
+
+      visibility: hidden;
+
+      transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease;
+
+      z-index: 1000;
+    }
+
+    .modal.active {
+      opacity: 1;
+
+      visibility: visible;
+    }
+
+    .modal-card {
+      position: relative;
+
+      width:
+        min(470px, 100%);
+
+      padding: 42px 35px;
+
+      border:
+        1px solid rgba(255,255,255,0.1);
+
+      border-radius: 24px;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(30, 27, 75, 0.97),
+          rgba(5, 8, 22, 0.99)
+        );
+
+      box-shadow:
+        0 30px 100px
+        rgba(0,0,0,0.5);
+
+      text-align: center;
+
+      transform:
+        translateY(25px)
+        scale(0.97);
+
+      transition:
+        transform 0.35s ease;
+    }
+
+    .modal.active .modal-card {
+      transform:
+        translateY(0)
+        scale(1);
+    }
+
+    /* Close */
+
+    .close {
+      position: absolute;
+
+      top: 15px;
+      left: 18px;
+
+      width: 35px;
+      height: 35px;
+
+      border: none;
+
+      border-radius: 50%;
+
+      background:
+        rgba(255,255,255,0.06);
+
+      color: #94a3b8;
+
+      font-size: 22px;
+
+      cursor: pointer;
+
+      transition: 0.2s;
+    }
+
+    .close:hover {
+      background:
+        rgba(255,255,255,0.12);
+
+      color: white;
+    }
+
+    /* Icon */
+
+    .modal-icon {
+      width: 65px;
+      height: 65px;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      margin: 0 auto 22px;
+
+      border-radius: 18px;
+
+      background:
+        linear-gradient(
+          135deg,
+          #7c3aed,
+          #06b6d4
+        );
+
+      font-size: 28px;
+
+      box-shadow:
+        0 10px 35px
+        rgba(99,102,241,0.3);
+    }
+
+    .modal-card h2 {
+      font-family:
+        "Space Grotesk", sans-serif;
+
+      font-size: 30px;
+
+      margin-bottom: 10px;
+    }
+
+    .modal-card p {
+      color: var(--muted);
+
+      font-size: 16px;
+
+      line-height: 1.6;
+
+      margin-bottom: 25px;
+    }
+
+    /* =========================================
+       EMAIL FORM
+    ========================================= */
+
+    .email-form {
+      display: flex;
+
+      gap: 10px;
+
+      direction: rtl;
+    }
+
+    .email-input {
+      flex: 1;
+
+      min-width: 0;
+
+      padding: 14px 16px;
+
+      border:
+        1px solid rgba(255,255,255,0.1);
+
+      border-radius: 10px;
+
+      outline: none;
+
+      background:
+        rgba(255,255,255,0.05);
+
+      color: white;
+
+      font-family:
+        "Assistant", sans-serif;
+
+      font-size: 16px;
+
+      transition: 0.3s;
+    }
+
+    .email-input::placeholder {
+      color: #64748b;
+    }
+
+    .email-input:focus {
+      border-color:
+        rgba(139,92,246,0.7);
+
+      box-shadow:
+        0 0 0 3px
+        rgba(139,92,246,0.1);
+    }
+
+    .send-btn {
+      padding: 14px 20px;
+
+      border: none;
+
+      border-radius: 10px;
+
+      color: white;
+
+      background:
+        linear-gradient(
+          110deg,
+          #7c3aed,
+          #6366f1
+        );
+
+      font-family:
+        "Assistant", sans-serif;
+
+      font-size: 16px;
+
+      font-weight: 600;
+
+      cursor: pointer;
+
+      white-space: nowrap;
+
+      transition: 0.3s;
+    }
+
+    .send-btn:hover {
+      transform:
+        translateY(-2px);
+
+      box-shadow:
+        0 8px 25px
+        rgba(99,102,241,0.35);
+    }
+
+    .send-btn:disabled {
+      opacity: 0.6;
+
+      cursor: not-allowed;
+
+      transform: none;
+    }
+
+    /* Success */
+
+    .success {
+      display: none;
+
+      margin-top: 18px;
+
+      color: #86efac;
+
+      font-size: 15px;
+
+      line-height: 1.6;
+    }
+
+    .success.show {
+      display: block;
+
+      animation:
+        reveal 0.4s ease;
+    }
+
+    /* Error */
+
+    .error {
+      display: none;
+
+      margin-top: 15px;
+
+      color: #fca5a5;
+
+      font-size: 14px;
+    }
+
+    .error.show {
+      display: block;
+    }
+
+    /* =========================================
+       MOBILE
+    ========================================= */
+
+    @media (max-width: 600px) {
+
+      nav {
+        height: 70px;
+
+        padding: 0 20px;
+      }
+
+      .status {
+        display: none;
+      }
+
+      main {
+        padding-top: 80px;
+      }
+
+      h1 {
+        letter-spacing: -3px;
+      }
+
+      .description {
+        font-size: 17px;
+      }
+
+      .code {
+        display: none;
+      }
+
+      .tech-stack {
+        margin-top: 45px;
+      }
+
+      .email-form {
+        flex-direction: column;
+      }
+
+      .send-btn {
+        width: 100%;
+      }
+
+      .modal-card {
+        padding:
+          40px 22px;
+      }
+
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+
+  <!-- =========================================
+       BACKGROUND
+  ========================================== -->
+
+  <div class="background">
+
+    <div class="grid"></div>
+
+    <div class="glow one"></div>
+
+    <div class="glow two"></div>
+
+    <div class="glow three"></div>
+
+  </div>
+
+
+  <!-- =========================================
+       NAVBAR
+  ========================================== -->
+
+  <nav>
+
+    <div class="logo">
+      &lt;dev<span>/</span>&gt;
+    </div>
+
+    <div class="status">
+
+      <span class="status-dot"></span>
+
+      Currently building
+
+    </div>
+
+  </nav>
+
+
+  <!-- =========================================
+       DECORATIVE CODE
+  ========================================== -->
+
+  <div class="code left">
+
+    const project = {<br>
+
+    &nbsp;&nbsp;status: "building",<br>
+
+    &nbsp;&nbsp;stack: ["React", "Node"]<br>
+
+    };
+
+  </div>
+
+
+  <div class="code right">
+
+    &lt;ComingSoon /&gt;<br>
+
+    // something great<br>
+
+    // is loading...
+
+  </div>
+
+
+  <!-- =========================================
+       MAIN CONTENT
+  ========================================== -->
+
+  <main>
+
+    <section class="content">
+
+
+      <div class="code-badge">
+
+        <span class="code-symbol">●</span>
+
+        NEW PROJECT
+
+      </div>
+
+
+      <h1>
+
+        <span class="gradient">
+          משהו חדש
+        </span>
+
+        <span class="gradient">
+        בבניה...
+        </span>
+
+      </h1>
+
+
+      <p class="description">
+
+הפרויקט החדש שלי נמצא כרגע בתהליך פיתוח.
+        <br>
+
+
+        <br><br>
+
+        <strong>
+          רוצים לדעת כשהוא עולה לאוויר?
+        </strong>
+
+      </p>
+
+
+      <!-- =====================================
+           BUTTON
+      ====================================== -->
+
+      <button
+        class="btn-primary"
+        id="openModal"
+      >
+
+        עדכנו אותי כשהוא מוכן
+
+        <span class="arrow">
+          ←
+        </span>
+
+      </button>
+
+
+      <!-- =====================================
+           TECH STACK
+      ====================================== -->
+
+      <div class="tech-stack">
+
+        <span class="tech">
+          React
+        </span>
+
+        <span class="tech">
+          TypeScript
+        </span>
+
+        <span class="tech">
+          Node.js
+        </span>
+
+        <span class="tech">
+          JavaScript
+        </span>
+
+        <span class="tech">
+          CSS
+        </span>
+
+      </div>
+
+
+    </section>
+
+  </main>
+
+
+  <!-- =========================================
+       EMAIL MODAL
+  ========================================== -->
+
+  <div
+    class="modal"
+    id="emailModal"
+  >
+
+    <div class="modal-card">
+
+
+      <!-- Close -->
+
+      <button
+        class="close"
+        id="closeModal"
+        aria-label="סגירה"
+      >
+        ×
+      </button>
+
+
+      <!-- Icon -->
+
+      
+
+
+      <h2>
+        רוצים להיות הראשונים לראות?
+      </h2>
+
+
+      <p>
+
+        השאירו את כתובת המייל שלכם
+        <br>
+
+        ואעדכן אתכם כשהפרויקט יהיה מוכן.
+
+      </p>
+
+
+      <!-- =====================================
+           FORM
+      ====================================== -->
+
+      <form
+        class="email-form"
+        id="emailForm"
+      >
+
+        <input
+          class="email-input"
+          type="email"
+          id="email"
+          placeholder="כתובת המייל שלכם"
+          required
+        />
+
+
+        <button
+          class="send-btn"
+          id="sendBtn"
+          type="submit"
+        >
+
+          שליחה
+
+        </button>
+
+      </form>
+
+
+      <!-- Success -->
+
+      <div
+        class="success"
+        id="successMsg"
+      >
+
+        ✓ תודה! נעדכן אותך כשהפרויקט יהיה מוכן.
+
+      </div>
+
+
+      <!-- Error -->
+
+      <div
+        class="error"
+        id="errorMsg"
+      >
+
+        אירעה שגיאה בשליחה. נסו שוב.
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================================
+       JAVASCRIPT
+  ========================================== -->
+
+  <script>
+
+
+    /* =========================================
+       EMAILJS
+    ========================================== */
+
+    (function () {
+
+      emailjs.init("q28V-Vc0Rbl80gz16");
+
+    })();
+
+
+    /* =========================================
+       ELEMENTS
+    ========================================== */
+
+    const modal =
+      document.getElementById("emailModal");
+
+    const openModalButton =
+      document.getElementById("openModal");
+
+    const closeModalButton =
+      document.getElementById("closeModal");
+
+    const form =
+      document.getElementById("emailForm");
+
+    const emailInput =
+      document.getElementById("email");
+
+    const sendButton =
+      document.getElementById("sendBtn");
+
+    const successMessage =
+      document.getElementById("successMsg");
+
+    const errorMessage =
+      document.getElementById("errorMsg");
+
+
+    /* =========================================
+       OPEN MODAL
+    ========================================== */
+
+    openModalButton.addEventListener(
+      "click",
+      () => {
+
+        modal.classList.add("active");
+
+        setTimeout(() => {
+
+          emailInput.focus();
+
+        }, 300);
+
+      }
+    );
+
+
+    /* =========================================
+       CLOSE MODAL
+    ========================================== */
+
+    closeModalButton.addEventListener(
+      "click",
+      () => {
+
+        modal.classList.remove("active");
+
+      }
+    );
+
+
+    /* =========================================
+       CLOSE WHEN CLICKING OUTSIDE
+    ========================================== */
+
+    modal.addEventListener(
+      "click",
+      (event) => {
+
+        if (event.target === modal) {
+
+          modal.classList.remove("active");
+
+        }
+
+      }
+    );
+
+
+    /* =========================================
+       ESC TO CLOSE
+    ========================================== */
+
+    document.addEventListener(
+      "keydown",
+      (event) => {
+
+        if (
+          event.key === "Escape"
+          &&
+          modal.classList.contains("active")
+        ) {
+
+          modal.classList.remove("active");
+
+        }
+
+      }
+    );
+
+
+    /* =========================================
+       SEND EMAIL
+    ========================================== */
+
+    form.addEventListener(
+      "submit",
+      function (event) {
+
+        event.preventDefault();
+
+
+        const email =
+          emailInput.value.trim();
+
+
+        /* Validate */
+
+        if (!email) {
+
+          emailInput.focus();
+
+          return;
+
+        }
+
+
+        /* Hide previous messages */
+
+        successMessage.classList.remove("show");
+
+        errorMessage.classList.remove("show");
+
+
+        /* Disable button */
+
+        sendButton.disabled = true;
+
+        sendButton.innerText =
+          "שולח...";
+
+
+        /*
+        */
+
+        emailjs.send(
+
+          "service_utdzu1b",
+
+          "template_0fhvpja",
+
+          {
+            user_email: email
+          }
+
+        )
+
+
+        /* SUCCESS */
+
+        .then(
+          function () {
+
+            sendButton.disabled = false;
+
+            sendButton.innerText =
+              "שליחה";
+
+
+            successMessage.classList.add(
+              "show"
+            );
+
+
+            emailInput.value = "";
+
+
+          },
+
+
+          /* ERROR */
+
+          function () {
+
+            sendButton.disabled = false;
+
+            sendButton.innerText =
+              "שליחה";
+
+
+            errorMessage.classList.add(
+              "show"
+            );
+
+          }
+        );
+
+      }
+    );
+
+
+    /* =========================================
+       MOUSE PARALLAX
+    ========================================== */
+
+    const background =
+      document.querySelector(".background");
+
+
+    document.addEventListener(
+      "mousemove",
+      (event) => {
+
+        const x =
+          (
+            event.clientX /
+            window.innerWidth -
+            0.5
+          ) * 2;
+
+
+        const y =
+          (
+            event.clientY /
+            window.innerHeight -
+            0.5
+          ) * 2;
+
+
+        background.style.transform = `
+          translate(
+            ${x * 8}px,
+            ${y * 8}px
+          )
+        `;
+
+      }
+    );
+
+
+  </script>
+
+</body>
+</html>
+```
